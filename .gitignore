@@ -1,0 +1,16 @@
+# model weights are hosted on Hugging Face, never committed
+*.pth
+*.pt
+*.h5
+models/checkpoints/*
+!models/checkpoints/.gitkeep
+# data and outputs
+tests/data/
+reports/*
+!reports/.gitkeep
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.zip
+.DS_Store

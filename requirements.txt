@@ -1,0 +1,19 @@
+# Core ML (Kaggle images already ship torch/torchvision with CUDA; pip keeps them if satisfied)
+torch>=2.1
+torchvision>=0.16
+numpy>=1.24
+pillow>=10.0
+opencv-python-headless>=4.8
+
+# App
+streamlit>=1.50
+plotly>=5.18
+pandas>=2.0
+reportlab>=4.0
+pymupdf>=1.24
+
+# Evaluation / tests
+scikit-learn>=1.3
+lmdb>=1.4
+tqdm>=4.66
+pytest>=7.4
