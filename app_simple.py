@@ -21,10 +21,10 @@ with st.sidebar:
                                help="Tell the app this is a document so it is not rejected by screening.")
     mode = st.radio("Mode", ["tiled", "resize"], index=0, help="tiled is more accurate for large pages")
     st.divider()
-    st.caption("Developed by [Your Team Name]")
+    st.caption("Developed by Tanmay Madan")
 
 st.title("🛡️ DocTamper: Document Forgery & Tampering Detection")
-st.caption("Neural Network and Deep Learning project  |  [Your Institute]")
+st.caption("Document forgery detection and tampering localization  |  github.com/tanmay-madan/DocTamper-AI")
 
 casia, localizer, errors = get_models()
 if errors or localizer is None:
