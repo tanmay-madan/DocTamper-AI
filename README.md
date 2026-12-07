@@ -45,8 +45,8 @@ Real test examples from the evaluation (document, ground truth, V2 probability, 
 
 ```bash
 git clone https://github.com/tanmay-madan/DocTamper-AI.git && cd DocTamper-AI
-pip install -r requirements.txt huggingface_hub
-python scripts/download_weights.py --repo <hf-username>/doctamper-ai-weights   # ~300 MB
+pip install -r requirements.txt
+python scripts/download_weights.py   # ~390 MB, from the GitHub Release
 streamlit run app_simple.py        # one-page UI
 # streamlit run app.py             # full 6-page app with reports, history and performance dashboard
 ```

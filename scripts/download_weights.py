@@ -1,39 +1,44 @@
-"""Download the trained checkpoints from Hugging Face Hub into models/checkpoints/.
+"""Download the trained checkpoints from the GitHub Release into models/checkpoints/.
 
-    pip install huggingface_hub
-    python scripts/download_weights.py --repo <hf-username>/doctamper-ai-weights
+    python scripts/download_weights.py
 
-The repo id can also be set with the DOCTAMPER_HF_REPO environment variable.
-Expected files in the Hugging Face repo (names match what tools/setup_checkpoints.py installs):
-    casia_dual_stream_best.pth, doctamper_v1_best.pth, doctamper_v2_best.pth
-plus the V2 metrics files (doctamper_v2_metrics.json, doctamper_v2_verdict.json, ...).
+Uses only the standard library. Override the release with --base-url if you host the files elsewhere.
+Files: casia_dual_stream_best.pth, doctamper_v1_best.pth, doctamper_v2_best.pth (about 390 MB in total).
 """
 import argparse
-import os
 import sys
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ["casia_dual_stream_best.pth", "doctamper_v1_best.pth", "doctamper_v2_best.pth"]
+BASE = "https://github.com/tanmay-madan/DocTamper-AI/releases/download/v1.0"
+# local name -> name of the asset on the release (GitHub stored the V1 file as doctamper_v1_best.1.pth)
+FILES = {
+    "casia_dual_stream_best.pth": "casia_dual_stream_best.pth",
+    "doctamper_v1_best.pth": "doctamper_v1_best.1.pth",
+    "doctamper_v2_best.pth": "doctamper_v2_best.pth",
+}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--repo", default=os.environ.get("DOCTAMPER_HF_REPO"), help="Hugging Face repo id")
+    ap.add_argument("--base-url", default=BASE, help="folder URL that holds the checkpoint files")
     args = ap.parse_args()
-    if not args.repo:
-        print("Give --repo <user>/<name> or set DOCTAMPER_HF_REPO.", file=sys.stderr)
-        return 2
-    try:
-        from huggingface_hub import hf_hub_download
-    except ImportError:
-        print("Install first: pip install huggingface_hub", file=sys.stderr)
-        return 2
     dest = ROOT / "models" / "checkpoints"
     dest.mkdir(parents=True, exist_ok=True)
-    for name in FILES:
-        path = hf_hub_download(repo_id=args.repo, filename=name, local_dir=dest)
-        print("downloaded", path)
+    for local, remote in FILES.items():
+        target = dest / local
+        if target.exists() and target.stat().st_size > 0:
+            print("already there:", target.name)
+            continue
+        url = f"{args.base_url}/{remote}"
+        print("downloading", url)
+        try:
+            urllib.request.urlretrieve(url, target)
+        except Exception as exc:  # network or 404
+            target.unlink(missing_ok=True)
+            print(f"failed: {exc}", file=sys.stderr)
+            return 1
     print("Done. Verify with: python tools/setup_checkpoints.py --verify-only")
     return 0
 
