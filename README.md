@@ -4,10 +4,10 @@
 
 <p align="center">
   <a href="https://github.com/tanmay-madan/DocTamper-AI/actions"><img alt="CI" src="https://github.com/tanmay-madan/DocTamper-AI/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white">
-  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-ResNet--34%20U--Net-EE4C2C?logo=pytorch&logoColor=white">
-  <img alt="Streamlit" src="https://img.shields.io/badge/app-Streamlit-FF4B4B?logo=streamlit&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-66%20passing-2ea44f">
+  <img alt="Python" src="https://img.shields.io/badge/python-3.10+-3776AB">
+  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-ResNet34_U--Net-EE4C2C">
+  <img alt="Streamlit" src="https://img.shields.io/badge/app-Streamlit-FF4B4B">
+  <img alt="Tests" src="https://img.shields.io/badge/unit_tests-66_passing-2ea44f">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
 </p>
 
