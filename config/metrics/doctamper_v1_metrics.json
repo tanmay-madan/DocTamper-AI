@@ -1,0 +1,24 @@
+{
+  "dataset": "DocTamper",
+  "architecture": "ResNet34 U-Net",
+  "image_size": 512,
+  "normalization": "ImageNet",
+  "positive_pixel_weight": 57.73075705936221,
+  "best_validation_threshold": 0.8,
+  "best_validation_dice_at_0_5": 0.2652471202015877,
+  "training_samples": 5000,
+  "validation_samples": 500,
+  "epochs_completed": 8,
+  "held_out_test_metrics": {
+    "test_dice": 0.341751681290976,
+    "test_iou": 0.26100715150763004,
+    "pixel_precision": 0.2018145212615085,
+    "pixel_recall": 0.6881276008906236,
+    "TP": 67067813,
+    "FP": 265256207,
+    "FN": 30396397,
+    "TN": 7501599583,
+    "threshold": 0.8,
+    "test_samples": 30000
+  }
+}

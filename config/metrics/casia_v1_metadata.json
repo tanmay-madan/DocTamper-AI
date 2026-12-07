@@ -1,0 +1,26 @@
+{
+    "project": "DocTamper AI",
+    "dataset": "CASIA",
+    "model": "Dual-Stream CNN (RGB + ELA)",
+    "best_epoch": 13,
+    "best_validation_f1": 0.9015075377,
+    "test_accuracy": 0.9032,
+    "test_precision": 0.8316,
+    "test_recall": 0.9857,
+    "test_f1": 0.9021,
+    "test_roc_auc": 0.9752,
+    "confusion_matrix": [
+        [
+            916,
+            181
+        ],
+        [
+            13,
+            894
+        ]
+    ],
+    "class_mapping": {
+        "0": "Authentic",
+        "1": "Tampered"
+    }
+}

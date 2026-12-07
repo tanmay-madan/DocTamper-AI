@@ -1,0 +1,156 @@
+{
+  "dataset": "DocTamper",
+  "architecture": "ResNet34 U-Net V2 (RGB + 2 JPEG-recompression channels, patch verdict head)",
+  "image_size": 512,
+  "crop_size": 256,
+  "normalization": "ImageNet + log recompression error (q=75, 95)",
+  "positive_pixel_weight": 10.0,
+  "best_validation_threshold": 0.9,
+  "verdict_threshold": 0.6844749450683594,
+  "best_validation_dice": 0.9159011840820312,
+  "validation_samples": 2000,
+  "training_pool": 118000,
+  "patches_seen": 713488,
+  "training_minutes": 110,
+  "initialised_from": "V1",
+  "validation_pixel_metrics": {
+    "dice": 0.9159011840820312,
+    "iou": 0.8632201552391052,
+    "pixel_precision": 0.9254772428523317,
+    "pixel_recall": 0.9328749126524967
+  },
+  "held_out_test_metrics": {
+    "test_dice": 0.9105762839317322,
+    "test_iou": 0.8564114570617676,
+    "pixel_precision": 0.9104906433616914,
+    "pixel_recall": 0.9370585674474764,
+    "TP": 91329673,
+    "FP": 8978522,
+    "FN": 6134537,
+    "TN": 7757877268,
+    "threshold": 0.9,
+    "test_samples": 30000
+  },
+  "cross_domain": {
+    "FCD": {
+      "n": 2000,
+      "dice": 0.8811203837394714,
+      "iou": 0.8096981048583984,
+      "pixel_precision": 0.868030652030525,
+      "pixel_recall": 0.9525191183400429,
+      "verdict": {
+        "n": 7931,
+        "n_tampered": 4525,
+        "n_clean": 3406,
+        "threshold": 0.6844749450683594,
+        "auc": 0.9998844742621893,
+        "accuracy": 0.8992560837221032,
+        "balanced_accuracy": 0.8827069876688197,
+        "precision": 0.8499248685199099,
+        "recall": 1.0,
+        "f1": 0.9188750126916438,
+        "confusion_matrix": [
+          [
+            2607,
+            799
+          ],
+          [
+            0,
+            4525
+          ]
+        ]
+      }
+    },
+    "SCD": {
+      "n": 3000,
+      "dice": 0.884194552898407,
+      "iou": 0.8065943717956543,
+      "pixel_precision": 0.8483817097475858,
+      "pixel_recall": 0.9674977122949865,
+      "verdict": {
+        "n": 11642,
+        "n_tampered": 5389,
+        "n_clean": 6253,
+        "threshold": 0.6844749450683594,
+        "auc": 0.9952689697254838,
+        "accuracy": 0.989692492698849,
+        "balanced_accuracy": 0.9901610262887508,
+        "precision": 0.9815390239444343,
+        "recall": 0.9964742994989794,
+        "f1": 0.988950276243094,
+        "confusion_matrix": [
+          [
+            6152,
+            101
+          ],
+          [
+            19,
+            5370
+          ]
+        ]
+      }
+    }
+  },
+  "validation_comparison_v1_v2": {
+    "v1_dice_at_0_8": 0.34439894556999207,
+    "v1_iou_at_0_8": 0.2573505938053131,
+    "v1_precision_at_0_8": 0.22415965640233435,
+    "v1_recall_at_0_8": 0.776359018830272,
+    "v1_best_dice": 0.3463805913925171,
+    "v1_heatmap_verdict_auc": 0.8280642008032086,
+    "v2_dice": 0.9159011840820312,
+    "v2_iou": 0.8632201552391052,
+    "v2_precision": 0.9254772428523317,
+    "v2_recall": 0.9328749126524967,
+    "v2_verdict_auc": 0.9986652546931241,
+    "v2_heatmap_verdict_auc": 0.9982870287525183,
+    "n": 2000
+  },
+  "image_level_verdict": {
+    "validation": {
+      "n": 7830,
+      "n_tampered": 3628,
+      "n_clean": 4202,
+      "threshold": 0.6844749450683594,
+      "auc": 0.9986652546931241,
+      "accuracy": 0.9885057471264368,
+      "balanced_accuracy": 0.9887260332272079,
+      "precision": 0.9835975943138326,
+      "recall": 0.9917309812568909,
+      "f1": 0.9876475432335987,
+      "confusion_matrix": [
+        [
+          4142,
+          60
+        ],
+        [
+          30,
+          3598
+        ]
+      ]
+    },
+    "test": {
+      "n": 117220,
+      "n_tampered": 50282,
+      "n_clean": 66938,
+      "threshold": 0.6844749450683594,
+      "auc": 0.9982521144906579,
+      "accuracy": 0.9840044361030541,
+      "balanced_accuracy": 0.9832059464639749,
+      "precision": 0.985010921187103,
+      "recall": 0.9775864126327513,
+      "f1": 0.9812846234466238,
+      "confusion_matrix": [
+        [
+          66190,
+          748
+        ],
+        [
+          1127,
+          49155
+        ]
+      ]
+    }
+  },
+  "smoke_test": false
+}

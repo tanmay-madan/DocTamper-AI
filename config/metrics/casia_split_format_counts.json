@@ -1,0 +1,47 @@
+{
+  "source": "DocTamperAI_Recovery-CASIA.zip: casia_{train,validation,test}_split.csv (format column)",
+  "counts": {
+    "train": {
+      "BMP": {
+        "Authentic": 38,
+        "Tampered": 0
+      },
+      "JPEG": {
+        "Authentic": 5079,
+        "Tampered": 2066
+      },
+      "TIFF": {
+        "Authentic": 0,
+        "Tampered": 2165
+      }
+    },
+    "validation": {
+      "BMP": {
+        "Authentic": 7,
+        "Tampered": 0
+      },
+      "JPEG": {
+        "Authentic": 1090,
+        "Tampered": 463
+      },
+      "TIFF": {
+        "Authentic": 0,
+        "Tampered": 443
+      }
+    },
+    "test": {
+      "BMP": {
+        "Authentic": 9,
+        "Tampered": 0
+      },
+      "JPEG": {
+        "Authentic": 1088,
+        "Tampered": 456
+      },
+      "TIFF": {
+        "Authentic": 0,
+        "Tampered": 451
+      }
+    }
+  }
+}
